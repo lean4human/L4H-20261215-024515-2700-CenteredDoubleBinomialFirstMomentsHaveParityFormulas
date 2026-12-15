@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小奇指数为一，最小正偶指数为二。α=0 使最外层蕴含的前提不成立。",
+      "clause": "positive-inner-exponent",
+      "conclusion": "自然数除以二的余数为零或一，以上两种参数化覆盖全部正 α。第 9 页列举的八个指数与第 15 页一般陈述一致。",
+      "definitions": "α 是 i 和 j 各自的自然数幂指数。外层绝对值的一次方固定在 S 的下标 1。",
+      "dependencies": "自然数的正性与带余除法确定 α 的完整范围。",
+      "hypotheses": "固定任意正整数 α。偶支可写为 α=2k、k≥1，奇支可写为 α=2k+1、k≥0。",
+      "nonvacuity": "α=1 与 α=2 分别进入两支，n=1 时各自给出正的双和。",
+      "quantifiers": "对每个满足 0 < α 的自然数断言后面的存在命题。正整数与这些自然数一一对应。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 19 行。一般奇偶猜想由 Brent、Ohtsuka、Osborn 和 Prodinger 提出。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=−n 与 i=n 分别对应下标 0 与 2n，权重均为一。j 的端点同理。n=0 时两个区间都是单集 {0}。",
+      "clause": "signed-index-range",
+      "conclusion": "由 0≤n+i≤2n 等价于 −n≤i≤n，同理适用于 j，原文隐含的整数求和可精确缩到 Lean 的两个有限闭区间。",
+      "definitions": "两个 Icc 均以整数 −n 和 n 为端点。区间内恰有 2n+1 个整数，双和有 (2n+1)² 个下标对。",
+      "dependencies": "使用整数上的 Finset.Icc 和二项式系数的支集。",
+      "hypotheses": "n≥0，且 C(2n,n+i) 和 C(2n,n+j) 采用首版的零延拓约定。",
+      "nonvacuity": "n=1 时有九个有序对，包含 (−1,1) 及其交换对。",
+      "quantifiers": "给定 n，每个 i 和每个 j 独立遍历该整数闭区间，形成全部有序下标对。",
+      "scope_and_credit": "逐字证据见 README 第 28 行和 Target 第 12 行。首版 Notation 给出零延拓，第 11 页也明确列出该中心区间。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 与 k=N 均取一。N=0 时只有 k=0 取一。",
+      "clause": "binomial-zero-extension",
+      "conclusion": "Nat.choose N k.toNat 在下标大于 N 时为零，在 0≤k≤N 时为通常的二项式系数。故上下两侧越界都符合原文约定。",
+      "definitions": "负 k 由条件分支直接得到零。非负 k 的 toNat 保持数值，并将 Nat.choose 的结果嵌入 ℚ。",
+      "dependencies": "使用 Int.toNat 的非负分支和 Nat.choose 的有效下标范围。",
+      "hypotheses": "上标 N 非负。若 k>N，则 k 的自然数值仍大于 N。",
+      "nonvacuity": "N=2 时，k=−1 和 k=3 分别给出零，k=1 给出二。",
+      "quantifiers": "定义适用于任意 N∈ℕ 与 k∈ℤ。在双和中两次调用的 N 都为 2n。",
+      "scope_and_credit": "逐字证据见 README 第 28 行和 Target 第 8 行。零延拓来自 Brent 等人首版 Notation。https://arxiv.org/pdf/1411.1477v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=j 时项为零。i=−j、i≠0 时，偶 α 给出零，奇 α 给出 2|i|^α。",
+      "clause": "first-absolute-moment",
+      "conclusion": "整数到有理数的嵌入保持加法、乘法、减法、次序、绝对值和自然数幂。逐项保留原整数值，再用有限求和即可得到同一个 S。",
+      "definitions": "权重为 C(2n,n+i)C(2n,n+j)。先分别对带符号下标取 α 次幂，再对差取绝对值一次。",
+      "dependencies": "依赖有理数的有序环运算、整数嵌入和有限双和。",
+      "hypotheses": "i 与 j 先按整数解释，再经标准嵌入进入 ℚ。α 是自然数，因而有理数中的幂与原双和的整数幂一致。",
+      "nonvacuity": "取 n=1、i=−1、j=0。两个权重为一和二，任意正 α 的绝对值均为一，该项为二。",
+      "quantifiers": "对任意合法 α 与 n，定义沿两个区间逐一取出 i、j 的权重和幂差。",
+      "scope_and_credit": "逐字证据见 README 第 8–9 行和 Target 第 12–15 行。原定义为 Brent 等人式 (3.1)，外指数一的版本为式 (5.1)。https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=1 由 S₁,₁(n)=T₁(n,n) 应用首版定理 2.1 得式 (5.6)，可取 2X 和 1。α=2 由式 (5.2) 取 2X² 和 1。",
+      "clause": "uniform-polynomial-witnesses",
+      "conclusion": "偶支定理 13(1) 只留下乘 C(2n,n)² 的有理系数，奇支定理 14(1) 只留下乘 C(4n,2n) 的有理系数。用各自的统一分母可取 P、Q∈ℚ[X]。系数属 ℚ 也可从精确插值看出，清分母后的余因子在各自然数处是有理数，而一个固定多项式由任意足够多个不同自然数处的值唯一决定。",
+      "definitions": "Polynomial ℚ 表示有理系数的一元多项式。有限个有理系数的多项式商可通过公分母合并。",
+      "dependencies": "使用 KS 定理 13(1)、14(1) 与 Brent 等人式 (5.6)，以及有理系数多项式的标准求值。",
+      "hypotheses": "按 α=2k 或 α=2k+1 令 KS 两个辅助指数 s、t 取零。对固定 k，定理的三角和展开系数来自有理数运算和有限个固定移位。",
+      "nonvacuity": "例中，同一 P、Q 在 n=0、1 及以后各参数处均有定义。",
+      "quantifiers": "先给定 α，再选 P、Q，最后对所有 n 检验同一对见证。两多项式可依赖 α。",
+      "scope_and_credit": "逐字证据见 README 第 12 行和 Target 第 20 行。一般存在性来自 Brent 等人的猜想，书面证明归功于 Krattenthaler 和 Schneider。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1607.05314v1#page=25 https://arxiv.org/pdf/1607.05314v1#page=28",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时各因子为 −(2r+1)，或乘积为空而等于一。此时双和为零而两个二项式因子均为一，因而等式要求 P(0)=0。",
+      "clause": "natural-domain-and-denominator",
+      "conclusion": "每个分母因子在整数 n 处均为非零奇数。整数嵌入 ℚ 保持非零且非零有限乘积仍非零，于是所有 n 都满足 Q.eval 的条件。KS 定理 13、14 的参数域包含零。",
+      "definitions": "偶支 α=2k 可取 Q(X)=∏_{r=0}^{⌊k/2⌋−1}(2X−2r−1)，奇支 α=2k+1 可取 Q(X)=∏_{r=0}^{k−1}(4X−2r−1)。空乘积为一。",
+      "dependencies": "使用自然数的精确嵌入、奇偶整除和有理数无零因子性质。",
+      "hypotheses": "k 仅由 α 决定。对每个自然数 n，2n 和 4n 均为偶整数，2r+1 为奇整数。",
+      "nonvacuity": "例如 α=3 可取 Q(X)=4X−1，其在 n=0、1 分别取 −1 和 3。",
+      "quantifiers": "所选 Q 须在每个自然数 n 的有理数像上非零，该条件与同一个 n 的等式组成合取。",
+      "scope_and_credit": "逐字证据见 README 第 12 行和 Target 第 20–21 行。首版 Notation 给出含零的自然数域，KS 式 (6.1)、(6.3) 给出所用分母。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1607.05314v1#page=25 https://arxiv.org/pdf/1607.05314v1#page=28",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时两因子都为一，等式化为 0=P(0)/Q(0)，与两支见证兼容。",
+      "clause": "rational-factor-identity",
+      "conclusion": "在 Q(n)≠0 下，等式等价于将原双和乘 Q(n) 后等于 P(n) 乘指定中心二项式因子。两个中心因子都严格为正，故余下的有理系数逐点由 S 与该因子的比确定。",
+      "definitions": "P.eval (n : ℚ) 和 Q.eval (n : ℚ) 在同一个有理数点求值。其商乘以按 α 奇偶确定的有理数因子。",
+      "dependencies": "使用 Polynomial.eval、有理数域中的除法与非零分母消去。",
+      "hypotheses": "给定 α 后只进入一种奇偶分支。前一个合取分量给出 Q(n)≠0。",
+      "nonvacuity": "α=1、n=1 时，中心因子 C(4,2)=6，商为二，等式给出 12。",
+      "quantifiers": "对已选 P、Q 的每个自然数自变量，都断言同一个等式形式。",
+      "scope_and_credit": "逐字证据见 README 第 15 行和 Target 第 22–23 行。乘以有理函数的陈述见 Brent 等人第 5 节及第 7 节末段。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时分母为空乘积，原文式 (5.2) 为 2n²C(2n,n)²。n=0 时双和为零且分母非零。",
+      "clause": "even-central-factor",
+      "conclusion": "置 a_i=C(2n,n+i)。利用 a_{−i}=a_i 与偶幂对变号不变，双和化为 8∑_{0≤i≤j≤n}(j^{2k}−i^{2k})a_i a_j − 4a₀∑_{j=1}^n j^{2k}a_j。第一项对 i=0 的重复计数由第二项扣除，对角线幂差为零。这是 KS 式 (6.2) 的特例。第 26–27 页用式 (5.2)、(5.3) 的展开、基本三角和以及引理 11 求值，证明式 (6.1) 中 4^n C(2n,n) 的系数恒为零。剩余项的分母为 2n−1 至 2n−2⌊k/2⌋+1 的奇数因子乘积，给出本支所需的一对多项式。",
+      "definitions": "α % 2 = 0 时，Lean 将 C(2n,n) 嵌入 ℚ 后平方，给出原式偶支的因子。",
+      "dependencies": "用二项式对称性、偶幂和 KS 定理 13(1) 的消项。Lean 用余数选择该分支。",
+      "hypotheses": "在 KS 定理 13(1) 中取 s=t=0，故 S=T=0。交换幂差中的 i 和 j 保持绝对值。",
+      "nonvacuity": "n=1 时 C(2,1)²=4，双和为 8，余因子为二。",
+      "quantifiers": "每个正偶数 α 可唯一写成 2k，k≥1。公式适用于每个自然数 n。",
+      "scope_and_credit": "逐字证据见 README 第 17 行和 Target 第 24 行。Brent 等人提出因子形式，Krattenthaler 和 Schneider 证明一般偶支。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1607.05314v1#page=25 https://arxiv.org/pdf/1607.05314v1#page=26 https://arxiv.org/pdf/1607.05314v1#page=27",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 的空分母给出余因子 2n，与 Brent 等人式 (5.6) 相同。n=0 时合式给出零，n=1 时双和为 12。首版式 (5.9) 为带移位的 α=7 公式，Bostan 等人写成分母在全部自然数处非零的中心形式。",
+      "clause": "odd-central-factor",
+      "conclusion": "利用奇幂单调性、交换 i、j 和反射 (i,j)↦(−j,−i)，双和等于 4∑_j j^{2k+1}a_n(j)A_j。按式 (5.2) 的基展开 j^{2k}=∑_{b=0}^k c_b(n)∏_{r=0}^{b−1}((n−r)²−j²)，其中 c_b∈ℚ[X]，由逐次使用 j²=(n−b)²−((n−b)²−j²) 得到。对 n>b，令 m=n−b，乘 a_n(j) 后的基项化为 (2n)↓(2b) a_m(j)。置 B_j=C(2m−1,m+j)，用 j a_m(j)=m(B_{j−1}−B_j) 和 A_{j+1}−A_j=a_n(j) 得 ∑_j j a_m(j)A_j=m∑_j B_j a_n(j)=(m/2)C(4n−2b,2n−b)，末步用 Vandermonde 卷积。将该中心系数除以 C(4n,2n) 并消去偶因子，得本项的有理因子 2c_b(n)(n−b)(2n)↓(2b)(2n)↓b 除以 2^b∏_{r=0}^{b−1}(4n−2r−1)。若 n=b，只可能有 j=0 的非零基权重，乘 j 后为零。若 n<b，每个 j 的基乘积含 r=n−|j| 对应的零因子，归一化式的下降阶乘也为零。因此各项可在全部自然数上合并到式 (6.3) 所示的公分母。",
+      "definitions": "α % 2 在该分支为一，因子为 C(4n,2n) 的有理数像。令 a_m(j)=C(2m,m+j)，A_j=∑_{i<j}a_n(i)，并以 (x)↓d 表示下降阶乘。",
+      "dependencies": "使用 KS 定理 14(1) 的专门化、中心二项式对称性、多项式基展开、有限分部求和与 Vandermonde 卷积。",
+      "hypotheses": "在 KS 定理 14(1) 中取 s=t=0，故 S=T=0，绝对值内的指标幂差与原式同值。定理给出的后三个系数恒为零。",
+      "nonvacuity": "n=1 时奇幂在下标 −1、0、1 处取 −1、0、1。直接求得 12，中心因子为 6。上述一般归一化与直接求和对 k=0–7、n=0–8 的 72 对值作过精确比对。",
+      "quantifiers": "每个正奇数 α 可唯一写成 2k+1，k≥0。多项式见证对全部自然数 n 共用。",
+      "scope_and_credit": "逐字证据见 README 第 18 行和 Target 第 25 行。一般奇支归功于 Krattenthaler 和 Schneider。α=1 出自 Brent 等人的式 (5.6)，α=3、5、7 的三条例式另由 Bostan、Lairez、Salvy 在其第 7.3.2 节证明。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10 https://arxiv.org/pdf/1607.05314v1#page=28 https://arxiv.org/pdf/1607.05314v1#page=29 https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45c751234ca8573edd1169508d8433d5ab2612209579190ab30b15cce57f4ada",
+  "repository": "lean4human/L4H-20261215-024515-2700-CenteredDoubleBinomialFirstMomentsHaveParityFormulas",
+  "reviewer_operation": "site-review-pWGVSS2pGSe6qRkhP2h2qdrTE3mHhjdPEiKK1UHyYME",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-024515-2700-CenteredDoubleBinomialFirstMomentsHaveParityFormulas 对应管理登记 6b20a9bb6b60a4682e2f2700，修订 1。冻结 review-context.json 与 HTTP 200 管理回执正文相等，审查状态为 awaiting_review，固定提交为 94c4551ae7480244f102653261ea7304e2e24bf0。README 第 1、5–20、24、28 行对应登记和实施稿的标题、陈述、出处与定义。实施稿中英文题面、假设、出处、归功及四条文献逐字段与管理登记一致，管理预览保留各文献的书目、坐标、链接与已有角色。登记和实施稿的 leanStatement 解码后与两份 Target.lean 逐字节相等，含末尾换行。重算 Target 的 SHA-256 得 a7e4571501a8a1be259704e37ecdb38ec883dfb5f2bfd14dd1a0a87a4c58ae6d。\n\n原始 PDF 首页确认四位作者及 arXiv:1411.1477v1。第 3 页给出自然数和下标约定，第 4 页式 (3.1) 定义 S，第 9 页式 (5.1) 后提出一般奇偶形式，第 15 页末段以 conjecture 重述。第 9 页的 1 ≤ n ≤ 100 属于数值核对范围。式 (5.1) 为双和定义，第 9 页同页的 Conjecture 4.1 讨论四重和，而第 5 页 Conjecture 3.1 讨论双参数不等式。原始 PDF SHA-256 为 685c73a751c827e891b9303d60fd2296244592d1d34cc9c5b9587fa0cceae0ed，与固定记录相符。https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=5 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=15\n\n固定书面证明 arXiv:1607.05314v1 的定理 13(1) 和 14(1) 都明确将 n 的范围写为所有非负整数。令辅助指数 s=t=0，式 (6.1) 的附加项与式 (6.3) 的三个附加项分别消失。第 26–27 页给出偶支三角求和与消项，第 28–29 页给出奇支对称化并将其余求值细节交由与定理 13 同样的手法。逐条审计补出奇支求值与小参数的消项。首版定理 14(1) 的次数上界在 s=t=k=0 时写为零，而线性情形的实际有理因子为 2n。Brent 等人式 (5.6) 单独给出该情形，Target 要求存在多项式商，覆盖这项且对次数没有限制。固定 KS PDF SHA-256 为 01728ab7738e4bde990eb62469086b9c975b324cef449a63f463f3af30b3f081，与固定记录相符。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1607.05314v1#page=25 https://arxiv.org/pdf/1607.05314v1#page=26 https://arxiv.org/pdf/1607.05314v1#page=27 https://arxiv.org/pdf/1607.05314v1#page=28 https://arxiv.org/pdf/1607.05314v1#page=29\n\nJournal of Integer Sequences 19 (2016), Article 16.3.7 的源文件 brent9.tex 第 648–664 行重述猜想并归功于 Krattenthaler 和 Schneider。第 638–644 行把三条奇数指数公式和两条另带权重的公式归功于 Bostan、Lairez、Salvy。对照 arXiv:1510.07487v1 第 31 页第 7.3.2 节，三条奇数例式正对应首版式 (5.7)–(5.9)，另外两条是式 (5.12) 和 (5.14)。期刊 TeX 的 SHA-256 为 07103b4d9477c93e60c51fde96c8490383df8de91df41052eba06992c3fa8da8，与 identity.json 相符。固定 Bostan–Lairez–Salvy PDF 的重算 SHA-256 为 0823646b5f25479744c3eb2728ec77e731f3ac65d0a0cae7f58d305d15eaa1dd。实施件提供的是冻结命题源码，评审的证明依据为固定书面文献与逐条数学核对。https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10 https://arxiv.org/pdf/1510.07487v1#page=31\n\n实际接受的字段与类型以用户指定的 remark3Item2/remark3Item2 中 request.json、response.json、after.json 和 disclosure.json 核对。响应为 HTTP 200，后续状态为 submitted，披露 outcome 为 accepted。样例请求除去 agentDisclosure 后按键排序并紧凑序列化为 UTF-8，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露 requestDigest 相符。此证据沿用其 review_scope、双语纯文字 reading、逐字片段及逐条数学审计所用的字段和类型，disposition 与逐条 verdict 分别为 supported 和 matches。审查以文件对读、书面推导及精确整数和有理数抽查为依据。",
+  "source_digest": "bd9ab33d10879da9b91e739ff47f04e52644eb132bdd3bfb793ec4ad3df2ef68",
+  "target_id": "proposition"
+}
