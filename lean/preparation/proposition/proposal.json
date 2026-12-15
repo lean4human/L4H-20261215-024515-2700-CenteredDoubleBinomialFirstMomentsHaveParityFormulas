@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $\\alpha$",
+      "id": "positive-inner-exponent",
+      "lean_fragment": "∀ α : ℕ, 0 < α →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $i,j$ run over the integers from $-n$ through $n$, including both endpoints.",
+      "id": "signed-index-range",
+      "lean_fragment": "∑ i ∈ Icc (-(n : ℤ)) (n : ℤ), ∑ j ∈ Icc (-(n : ℤ)) (n : ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $N$, the binomial coefficient $\\binom{N}{k}$ is zero for $k<0$ or $k>N$.",
+      "id": "binomial-zero-extension",
+      "lean_fragment": "if 0 ≤ k then (N.choose k.toNat : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{\\alpha,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\left|i^{\\alpha}-j^{\\alpha}\\right|.",
+      "id": "first-absolute-moment",
+      "lean_fragment": "∑ i ∈ Icc (-(n : ℤ)) (n : ℤ), ∑ j ∈ Icc (-(n : ℤ)) (n : ℤ),\n    brentCenteredBinomial (2 * n) ((n : ℤ) + i) *\n      brentCenteredBinomial (2 * n) ((n : ℤ) + j) *\n      |(i : ℚ) ^ α - (j : ℚ) ^ α|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist polynomials $P,Q\\in\\mathbb{Q}[X]$, depending on $\\alpha$",
+      "id": "uniform-polynomial-witnesses",
+      "lean_fragment": "∃ P Q : Polynomial ℚ, ∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$Q(n)\\ne 0$ for every nonnegative integer $n$",
+      "id": "natural-domain-and-denominator",
+      "lean_fragment": "∀ n : ℕ,\n      Q.eval (n : ℚ) ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{\\alpha,1}(n)=\\frac{P(n)}{Q(n)}",
+      "id": "rational-factor-identity",
+      "lean_fragment": "brentCenteredFirstMoment α n =\n          (P.eval (n : ℚ) / Q.eval (n : ℚ)) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{2n}{n}^{2}, & \\text{if }\\alpha\\text{ is even},",
+      "id": "even-central-factor",
+      "lean_fragment": "if α % 2 = 0 then (Nat.choose (2 * n) n : ℚ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{4n}{2n}, & \\text{if }\\alpha\\text{ is odd}.",
+      "id": "odd-central-factor",
+      "lean_fragment": "else (Nat.choose (4 * n) (2 * n) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94c4551ae7480244f102653261ea7304e2e24bf0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the exact double sum over signed indices and requires a single rational function for each positive inner exponent. Its two parity branches use the respective central binomial factors, and the chosen denominator must be nonzero at every natural argument, including zero.",
+      "credit": "Richard P. Brent, Hideyuki Ohtsuka, Judy-anne H. Osborn, and Helmut Prodinger posed the general conjecture and proved the case with inner exponent one. Christian Krattenthaler and Carsten Schneider established the general formulas. Alin Bostan, Pierre Lairez, and Bruno Salvy proved the conjectured cases with inner exponents three, five, and seven.",
+      "motivation": "The absolute value makes centered binomial sums harder to evaluate. The first absolute moment exhibits a parity pattern in which the central binomial factor changes with the inner exponent.",
+      "statement": "Fix a positive integer $\\alpha$ and define\n\n$$\nS_{\\alpha,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\left|i^{\\alpha}-j^{\\alpha}\\right|.\n$$\n\nMust there exist polynomials $P,Q\\in\\mathbb{Q}[X]$, depending on $\\alpha$, such that $Q(n)\\ne 0$ for every nonnegative integer $n$ and the following identity holds for every such $n$?\n\n$$\nS_{\\alpha,1}(n)=\\frac{P(n)}{Q(n)}\n\\begin{cases}\n\\binom{2n}{n}^{2}, & \\text{if }\\alpha\\text{ is even},\\\\\n\\binom{4n}{2n}, & \\text{if }\\alpha\\text{ is odd}.\n\\end{cases}\n$$",
+      "title": "Parity Formulas for First Moments of Centered Double Binomial Sums"
+    },
+    "zh": {
+      "contribution": "Lean 命题精确表达带符号下标的双和，并要求每个正内指数对应同一条有理函数。两种奇偶情形分别使用相应的中心二项式因子，所选分母在包括零的所有自然数处均须非零。",
+      "credit": "Richard P. Brent、Hideyuki Ohtsuka、Judy-anne H. Osborn 和 Helmut Prodinger 提出一般猜想并证明内指数为一的情形。Christian Krattenthaler 和 Carsten Schneider 证明一般公式。Alin Bostan、Pierre Lairez 和 Bruno Salvy 证明内指数为三、五、七的三条猜测公式。",
+      "motivation": "绝对值增加了中心二项式双和的求值难度。一阶绝对矩呈现出一个奇偶规律，其中的中心二项式因子随内指数的奇偶改变。",
+      "statement": "固定正整数 $\\alpha$，定义\n\n$$\nS_{\\alpha,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\left|i^{\\alpha}-j^{\\alpha}\\right|.\n$$\n\n是否存在可依赖于 $\\alpha$ 的多项式 $P,Q\\in\\mathbb{Q}[X]$，使得对每个非负整数 $n$ 都有 $Q(n)\\ne 0$，且下式成立？\n\n$$\nS_{\\alpha,1}(n)=\\frac{P(n)}{Q(n)}\n\\begin{cases}\n\\binom{2n}{n}^{2}, & \\alpha\\text{ 为偶数},\\\\\n\\binom{4n}{2n}, & \\alpha\\text{ 为奇数}.\n\\end{cases}\n$$",
+      "title": "中心二项式双和一阶绝对矩的奇偶闭式"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-024515-2700-CenteredDoubleBinomialFirstMomentsHaveParityFormulas",
+  "review_scope": {
+    "boundary_cases": "n=0 时唯一的下标对为 (0,0)，双和为零，两支中心因子均为一，故所选 P 在零点取零而 Q 在零点非零。α=1 可取 P(X)=2X、Q(X)=1，α=2 可取 P(X)=2X²、Q(X)=1。两支的一般分母均由奇数线性因子构成，空乘积取一。",
+    "correspondence": {
+      "conclusion": "每个 α 有一对有理系数多项式 P、Q，在所有自然数 n 上 Q(n) 非零，且双和等于 P(n)/Q(n) 乘以指定因子。偶数 α 的因子为中心二项式系数 C(2n,n) 的平方，奇数 α 的因子为 C(4n,2n)。",
+      "correspondence": "Target 第 7–15 行实现带符号下标、零延拓、两项二项式权重和一次绝对值。第 19–25 行按先选 α、再取见证 P、Q、最后全称量化 n 的顺序表达公式，合取的两项分别要求分母非零和精确等式。Lean 以 α 除以二的余数区分两个因子。",
+      "definitions": "首版第 3 页 Notation 规定自然数含零，并对越界下标规定二项式系数取零。第 4 页式 (3.1) 给出 S 的双参数定义，第 9 页式 (5.1) 取外指数为一。两权重的非零支集各为整数闭区间 [−n,n]。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=9",
+      "hypotheses": "内指数 α 为任意正整数，外指数固定为一。n 取任意非负整数，i 和 j 各自在对应的整数闭区间内独立取值。",
+      "reviewer": "site-review-pWGVSS2pGSe6qRkhP2h2qdrTE3mHhjdPEiKK1UHyYME",
+      "scope": "审查对象为修订 1 的历史一般奇偶猜想。刊载版第 5.1 节把一般证明归功于 Krattenthaler 和 Schneider。Brent 等人的式 (5.6) 给出 α=1。Bostan、Lairez、Salvy 的第 7.3.2 节给出 α=3、5、7 以及两条带额外权重的恒等式。本次核对覆盖冻结命题、固定书面证明和实施件中的 Target 与登记稿。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1607.05314v1#page=25 https://arxiv.org/pdf/1607.05314v1#page=28 https://arxiv.org/pdf/1510.07487v1#page=31 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "source_statement": "Brent、Ohtsuka、Osborn 和 Prodinger 在 arXiv:1411.1477v1 第 5 节印刷及 PDF 第 9 页式 (5.1) 后提出两支有理函数形式，第 7 节第 15 页末段明确重述为猜想。第 9 页列出的 1 ≤ α ≤ 8 是所列例式的范围。首版正文、期刊版第 5.1 节和 Krattenthaler–Schneider 的一般结果共同确定本题坐标。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=15 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Finset.Icc、Nat.choose、整数与有理数的标准嵌入、自然数幂、绝对值、Polynomial.eval 和自然数余数。书面解答使用对称性、三角区域二项式和的展开与求值，以及奇数线性因子的公分母。https://arxiv.org/pdf/1607.05314v1#page=19 https://arxiv.org/pdf/1607.05314v1#page=25 https://arxiv.org/pdf/1607.05314v1#page=28",
+    "domains": "α 取正自然数，n 取全部自然数，求和下标取整数。幂、绝对值、有限和与商在有理数中解释，多项式的系数和取值也在有理数中。",
+    "nonvacuity": "α=1 与 α=2 分别实现奇支与偶支。n=1 时 i、j 各取 −1、0、1，权重分别为 1、2、1，奇支双和为 12，偶支双和为 8。n=0 的等式同样受检查。",
+    "preparer": "site-publication-94c4551ae7480244f102653261ea7304e2e24bf0",
+    "reviewer": "site-review-pWGVSS2pGSe6qRkhP2h2qdrTE3mHhjdPEiKK1UHyYME",
+    "source_sha256": "bd9ab33d10879da9b91e739ff47f04e52644eb132bdd3bfb793ec4ad3df2ef68",
+    "target_digest": "a7e4571501a8a1be259704e37ecdb38ec883dfb5f2bfd14dd1a0a87a4c58ae6d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard P. Brent",
+      "Hideyuki Ohtsuka",
+      "Judy-anne H. Osborn",
+      "Helmut Prodinger"
+    ],
+    "locator": "arXiv:1411.1477v1, Section 5, page 9, the paragraph after equation (5.1), and the final paragraph of Section 7, page 15.",
+    "path": "README.md",
+    "prior_credit": "Christian Krattenthaler and Carsten Schneider proved the general parity formulas in Theorems 13 and 14 of arXiv:1607.05314v1. The first inner exponent already follows from equation (5.6) of the original paper. Alin Bostan, Pierre Lairez, and Bruno Salvy proved the three conjectured odd-order examples in Section 7.3.2 of arXiv:1510.07487v1.",
+    "revision": "94c4551ae7480244f102653261ea7304e2e24bf0",
+    "sha256": "bd9ab33d10879da9b91e739ff47f04e52644eb132bdd3bfb793ec4ad3df2ef68"
+  },
+  "source_digest": "bd9ab33d10879da9b91e739ff47f04e52644eb132bdd3bfb793ec4ad3df2ef68",
+  "sources": {
+    "README.md": {
+      "sha256": "bd9ab33d10879da9b91e739ff47f04e52644eb132bdd3bfb793ec4ad3df2ef68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\n/-- The binomial coefficient with zero outside the valid lower-index range. -/\nnoncomputable def brentCenteredBinomial (N : ℕ) (k : ℤ) : ℚ :=\n  if 0 ≤ k then (N.choose k.toNat : ℚ) else 0\n\n/-- The centered double sum with outer exponent one and signed inner indices. -/\nnoncomputable def brentCenteredFirstMoment (α n : ℕ) : ℚ :=\n  ∑ i ∈ Icc (-(n : ℤ)) (n : ℤ), ∑ j ∈ Icc (-(n : ℤ)) (n : ℤ),\n    brentCenteredBinomial (2 * n) ((n : ℤ) + i) *\n      brentCenteredBinomial (2 * n) ((n : ℤ) + j) *\n      |(i : ℚ) ^ α - (j : ℚ) ^ α|\n\n/-- For each positive exponent, one rational function works at every natural argument. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℕ, 0 < α →\n    ∃ P Q : Polynomial ℚ, ∀ n : ℕ,\n      Q.eval (n : ℚ) ≠ 0 ∧\n        brentCenteredFirstMoment α n =\n          (P.eval (n : ℚ) / Q.eval (n : ℚ)) *\n            (if α % 2 = 0 then (Nat.choose (2 * n) n : ℚ) ^ 2\n             else (Nat.choose (4 * n) (2 * n) : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "a7e4571501a8a1be259704e37ecdb38ec883dfb5f2bfd14dd1a0a87a4c58ae6d"
+  },
+  "target_id": "proposition"
+}
