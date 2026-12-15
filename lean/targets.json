@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-024515-2700-CenteredDoubleBinomialFirstMomentsHaveParityFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a7e4571501a8a1be259704e37ecdb38ec883dfb5f2bfd14dd1a0a87a4c58ae6d",
+      "source": {
+        "revision": "94c4551ae7480244f102653261ea7304e2e24bf0",
+        "path": "README.md",
+        "sha256": "bd9ab33d10879da9b91e739ff47f04e52644eb132bdd3bfb793ec4ad3df2ef68",
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "arXiv:1411.1477v1, Section 5, page 9, the paragraph after equation (5.1), and the final paragraph of Section 7, page 15.",
+        "prior_credit": "Christian Krattenthaler and Carsten Schneider proved the general parity formulas in Theorems 13 and 14 of arXiv:1607.05314v1. The first inner exponent already follows from equation (5.6) of the original paper. Alin Bostan, Pierre Lairez, and Bruno Salvy proved the three conjectured odd-order examples in Section 7.3.2 of arXiv:1510.07487v1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer $\\alpha$ and define\n\n$$\nS_{\\alpha,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\left|i^{\\alpha}-j^{\\alpha}\\right|.\n$$\n\nMust there exist polynomials $P,Q\\in\\mathbb{Q}[X]$, depending on $\\alpha$, such that $Q(n)\\ne 0$ for every nonnegative integer $n$ and the following identity holds for every such $n$?\n\n$$\nS_{\\alpha,1}(n)=\\frac{P(n)}{Q(n)}\n\\begin{cases}\n\\binom{2n}{n}^{2}, & \\text{if }\\alpha\\text{ is even},\\\\\n\\binom{4n}{2n}, & \\text{if }\\alpha\\text{ is odd}.\n\\end{cases}\n$$",
+          "title": "Parity Formulas for First Moments of Centered Double Binomial Sums",
+          "value": "The formal statement captures the change in the binomial factor with the parity of the inner exponent and requires one rational function for each exponent that is defined at every natural argument."
+        },
+        "zh": {
+          "statement": "固定正整数 $\\alpha$，定义\n\n$$\nS_{\\alpha,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\left|i^{\\alpha}-j^{\\alpha}\\right|.\n$$\n\n是否存在可依赖于 $\\alpha$ 的多项式 $P,Q\\in\\mathbb{Q}[X]$，使得对每个非负整数 $n$ 都有 $Q(n)\\ne 0$，且下式成立？\n\n$$\nS_{\\alpha,1}(n)=\\frac{P(n)}{Q(n)}\n\\begin{cases}\n\\binom{2n}{n}^{2}, & \\alpha\\text{ 为偶数},\\\\\n\\binom{4n}{2n}, & \\alpha\\text{ 为奇数}.\n\\end{cases}\n$$",
+          "title": "中心二项式双和一阶绝对矩的奇偶闭式",
+          "value": "形式化题面同时刻画内指数奇偶所对应的二项式因子，并要求每个内指数使用一条在所有自然数处都有定义的有理函数。"
+        }
+      }
+    }
+  }
 }
